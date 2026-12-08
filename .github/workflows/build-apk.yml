@@ -25,13 +25,13 @@ jobs:
         run: gradle :app:assembleDebug --no-daemon
       - name: Verify APK and checksum
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk ShoxOS-0.2-alpha.apk
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose ShoxOS-0.2-alpha.apk
-          sha256sum ShoxOS-0.2-alpha.apk > SHA256SUMS.txt
+          cp app/build/outputs/apk/debug/app-debug.apk ShoxOS-0.3-alpha.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose ShoxOS-0.3-alpha.apk
+          sha256sum ShoxOS-0.3-alpha.apk > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: ShoxOS-0.2-alpha
+          name: ShoxOS-0.3-alpha
           path: |
-            ShoxOS-0.2-alpha.apk
+            ShoxOS-0.3-alpha.apk
             SHA256SUMS.txt
           if-no-files-found: error

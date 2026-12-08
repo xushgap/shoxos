@@ -1,3 +1,3 @@
-# Shox OS 0.2 Alpha
+# Shox OS 0.3 Alpha
 
-Native Java launcher for SM-J260F, Android 8.1 (API 27). Install debug APK from Actions artifacts. No root, no flashing. Control Center opens Android settings. Physical device performance has not been tested.
+Native Java iOS 18-inspired launcher for Galaxy J2 Core SM-J260F (Android 8.1). Four-column home pages, original vector-style icon treatments, dock, search, interactive control panel and lock-screen preview. Android's secure keyguard remains intact. Control Center is available inside the launcher, not over third-party apps. Wi-Fi, Bluetooth and media volume controls work through Android APIs; brightness is local to the launcher; mobile data opens Android settings. No network permissions, background services, overlays or accessibility services. Flashlight requests camera permission only when used. Debug signing keys can change between CI builds; if update fails, uninstall previous Shox OS and reinstall (launcher preferences reset). Device testing pending.
