@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'uz.shoxos.launcher'
+ compileSdk 35
+ defaultConfig { applicationId 'uz.shoxos.launcher'; minSdk 23; targetSdk 27; versionCode 2; versionName '0.2-alpha' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}

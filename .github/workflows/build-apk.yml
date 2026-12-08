@@ -1,0 +1,36 @@
+name: Build Shox OS APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Compile signed debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Verify APK and checksum
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ShoxOS-0.2-alpha.apk
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose ShoxOS-0.2-alpha.apk
+          sha256sum ShoxOS-0.2-alpha.apk > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShoxOS-0.2-alpha
+          path: |
+            ShoxOS-0.2-alpha.apk
+            SHA256SUMS.txt
+          if-no-files-found: error
